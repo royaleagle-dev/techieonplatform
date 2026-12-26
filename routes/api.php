@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\SolutionRequestController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\UserPasswordController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\SponsorshipController;
+use App\Http\Controllers\Api\EnrollmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,6 +25,15 @@ use App\Http\Controllers\Api\UserController;
 Route::post('/applicants', [ApplicantController::class, 'store']);
 Route::post('/solution-requests', [SolutionRequestController::class, 'store']);
 Route::post('/login', [AuthController::class, 'login']);
+
+// Sponsorship payments (Paystack)
+Route::get('/sponsorships/rate', [SponsorshipController::class, 'rate']);
+Route::post('/sponsorships/initialize', [SponsorshipController::class, 'initialize']);
+Route::post('/sponsorships/verify', [SponsorshipController::class, 'verify']);
+
+// Course enrollment payments (Paystack)
+Route::post('/enrollments/initialize', [EnrollmentController::class, 'initialize']);
+Route::post('/enrollments/verify', [EnrollmentController::class, 'verify']);
 
 
 // Protected routes (Requires Bearer token)

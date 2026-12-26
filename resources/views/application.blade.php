@@ -10,11 +10,14 @@
   </style>
 
 <!-- ========== PROGRAMME INTRO ========== -->
-  <section class="bg-[#E8F5C8]">
+  <section class="bg-[#E8F5C8] mt-16 md:mt-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
       <h2 class="font-bold text-brand-dark text-sm sm:text-base">TechionPlatform Scholarship Programme</h2>
       <p class="mt-1 text-sm text-brand-dark/80">
         Complete this short application to access career-ready training, mentorship, and job placement support.
+      </p>
+      <p class="mt-2 text-sm font-medium text-brand-dark/90">
+        <span class="font-semibold">Note:</span> The registration fee is strictly non-refundable.
       </p>
     </div>
   </section>
@@ -229,14 +232,17 @@
                 Scholarship Code 
                 <!-- <span class="text-gray-400 font-normal">(optional)</span> -->
               </label>
-              <p class="text-xs text-gray-500 mb-2">If you have a referral or sponsor code, enter it here.</p>
-              <input
+              <p class="text-xs text-gray-500 mb-2">If you have a referral or sponsor code, select it here.</p>
+              <select
                 id="scholarship-code"
                 name="scholarshipCode"
-                type="text"
-                placeholder="e.g. thevicoyet * (No 22)"
-                class="w-full border-0 border-b border-gray-200 pb-2 text-sm focus:outline-none focus:border-brand-dark transition"
-              />
+                class="w-full border-0 border-b border-gray-200 pb-2 text-sm bg-transparent focus:outline-none focus:border-brand-dark transition"
+              >
+                <option value="">Select a scholarship code (optional)</option>
+                <option value="Thevicoyet">Thevicoyet</option>
+                <option value="IjebuRewa">IjebuRewa</option>
+                <option value="Techscholarship">Techscholarship</option>
+              </select>
             </div>
           </div>
 
@@ -356,24 +362,12 @@
                   <span class="text-sm text-gray-700">Backend Development</span>
                 </label>
                 <label class="flex items-center gap-3 cursor-pointer">
-                  <input type="radio" name="program" value="Data Science" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
-                  <span class="text-sm text-gray-700">Data Science</span>
-                </label>
-                <label class="flex items-center gap-3 cursor-pointer">
                   <input type="radio" name="program" value="AI & Automation" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
                   <span class="text-sm text-gray-700">AI & Automation</span>
                 </label>
                 <label class="flex items-center gap-3 cursor-pointer">
                   <input type="radio" name="program" value="Cybersecurity" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
                   <span class="text-sm text-gray-700">Cybersecurity</span>
-                </label>
-                <label class="flex items-center gap-3 cursor-pointer">
-                  <input type="radio" name="program" value="Data Analytics" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
-                  <span class="text-sm text-gray-700">Data Analytics</span>
-                </label>
-                <label class="flex items-center gap-3 cursor-pointer">
-                  <input type="radio" name="program" value="Cloud Computing" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
-                  <span class="text-sm text-gray-700">Cloud Computing</span>
                 </label>
                 <label class="flex items-center gap-3 cursor-pointer">
                   <input type="radio" name="program" value="Product Design (UI & UX)" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
@@ -388,20 +382,12 @@
                   <span class="text-sm text-gray-700">Product Management</span>
                 </label>
                 <label class="flex items-center gap-3 cursor-pointer">
-                  <input type="radio" name="program" value="Graphic Design" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
-                  <span class="text-sm text-gray-700">Graphics Design</span>
-                </label>
-                <label class="flex items-center gap-3 cursor-pointer">
                   <input type="radio" name="program" value="Software Development" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
                   <span class="text-sm text-gray-700">Software Development</span>
                 </label>
                 <label class="flex items-center gap-3 cursor-pointer">
                   <input type="radio" name="program" value="Virtual Assistant" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
                   <span class="text-sm text-gray-700">Virtual Assistant</span>
-                </label>
-                <label class="flex items-center gap-3 cursor-pointer">
-                  <input type="radio" name="program" value="DevOps Engineering" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
-                  <span class="text-sm text-gray-700">DevOps Engineering</span>
                 </label>
                 <label class="flex items-center gap-3 cursor-pointer">
                   <input type="radio" name="program" value="Social Media Marketing" class="w-4 h-4 text-brand-dark focus:ring-brand-dark" />
@@ -580,15 +566,22 @@
     function validateStep(step) {
       if (step === 1) {
         const data = getFormData();
-        if (!data.firstName || !data.lastName || !data.email || !data.phone || !data.country || !data.city) {
-          alert('Please fill in all required fields in Step 1.');
+        // Every field the server requires must be checked here, otherwise the
+        // applicant can pay and then have the submission rejected.
+        if (!data.firstName || !data.lastName || !data.email || !data.phone || !data.gender ||
+            !data.preferred_start_date || !data.country || !data.city) {
+          alert('Please fill in all required fields in Step 1 (including gender and preferred start date).');
+          return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+          alert('Please enter a valid email address.');
           return false;
         }
       }
       if (step === 2) {
         const data = getFormData();
-        if (!data.learningMode || !data.status) {
-          alert('Please select your learning mode and current status.');
+        if (!data.educational_level || !data.learningMode || !data.status || !data.program) {
+          alert('Please select your educational level, learning mode, current status and program.');
           return false;
         }
       }
@@ -629,7 +622,9 @@
         // Redirect to user create-password page
         window.location.href = '/create-password';
       }else{
-        alert("An error occured. Please try again");
+        const firstError = response.errors ? Object.values(response.errors)[0][0] : null;
+        alert((firstError || response.message || 'An error occurred.') +
+          (formData.payment_ref ? '\n\nYour payment was received (ref: ' + formData.payment_ref + '). Please contact support with this reference.' : ''));
       }
 
     };
@@ -641,9 +636,11 @@
     // Form submit - collect all values into an object and submit
     document.getElementById('application-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!validateStep(1)) { goToStep(1); return; }
+      if (!validateStep(2)) { goToStep(2); return; }
       const formData = getFormData();
 
-      const payment = payWithPaystack();
+      payWithPaystack();
       
       const looper = setInterval(function(){
         if(paymentSuccessfulStatus == "paid"){
@@ -664,8 +661,7 @@
 function payWithPaystack() {
   let paymentReference = '' + Math.floor((Math.random() * 1000000000) + 1);
   let handler = PaystackPop.setup({
-    // key: 'pk_live_001cc579a5f2776e0889a588c201afd796f7d291',
-    key: 'pk_test_0de89e35f856e52b6a8a803962a86c3f2f6cf888',
+    key: '{{ config('services.paystack.public_key') }}',
     email: getFormData()['email'],          
     amount: 25000 * 100,                  
     currency: 'NGN',                      

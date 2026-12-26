@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="min-h-screen grid lg:grid-cols-2">
+<div class="min-h-screen grid lg:grid-cols-2 pt-16 md:pt-20">
 
     
     <div class="relative bg-brand-dark text-white flex flex-col justify-between overflow-hidden min-h-[280px] lg:min-h-screen order-2 lg:order-1">
@@ -189,31 +189,44 @@
         return;
       }
 
-      const formData = { email, password, keepLoggedIn };
-      submitForm(formData)
-      console.log('Login submitted:', formData);
+      submitForm({ email, password, keepLoggedIn }, errorEl);
     });
 
-    async function submitForm(formData){
-      const request = await fetch("/api/login", {
-        method: "POST",
-        body: JSON.stringify(formData),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-      });
-      const response = request.json();
-      if(response.success == 'true'){
-        errorEl.classList.remove('text-red-600');
-        errorEl.classList.add('text-emerald-600');
-        errorEl.textContent = 'Signing you in…';
-        errorEl.classList.remove('hidden');
-      }else{
-        errorEl.classList.remove('text-red-600');
-        errorEl.classList.add('text-emerald-600');
-        errorEl.textContent = 'Authenticaion error. Please try again';
-        errorEl.classList.remove('hidden');
+    function showFormMessage(errorEl, message, isSuccess) {
+      errorEl.classList.toggle('text-red-600', !isSuccess);
+      errorEl.classList.toggle('text-emerald-600', isSuccess);
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+    }
+
+    async function submitForm(formData, errorEl){
+      const submitBtn = document.querySelector('#login-form [type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const request = await fetch("/api/login", {
+          method: "POST",
+          body: JSON.stringify(formData),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+        });
+        const response = await request.json();
+
+        if (request.ok && response.success) {
+          localStorage.setItem('auth_token', response.token);
+          localStorage.setItem('user_email', response.data.user.email);
+          showFormMessage(errorEl, 'Signing you in…', true);
+          window.location = "{{ route('course-detail') }}";
+          return;
+        }
+
+        const firstError = response.errors ? Object.values(response.errors)[0][0] : null;
+        showFormMessage(errorEl, firstError || response.message || 'Authentication error. Please try again.', false);
+      } catch (err) {
+        showFormMessage(errorEl, 'Network error. Please check your connection and try again.', false);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     }
   </script>

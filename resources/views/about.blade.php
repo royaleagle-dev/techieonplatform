@@ -191,10 +191,10 @@
         TechieOnPlatform — Building Digital Solutions. Building the Future Workforce.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="courses.html" class="inline-flex items-center bg-brand-dark text-white font-semibold px-6 py-3 rounded-lg hover:bg-brand-green transition text-sm">
+        <a href="{{ route('courses') }}" class="inline-flex items-center bg-brand-dark text-white font-semibold px-6 py-3 rounded-lg hover:bg-brand-green transition text-sm">
           Explore Courses
         </a>
-        <a href="index.html#scholarship" class="inline-flex items-center border-2 border-brand-dark text-brand-dark font-semibold px-6 py-3 rounded-lg hover:bg-brand-dark hover:text-white transition text-sm">
+        <a href="{{ route('apply') }}" class="inline-flex items-center border-2 border-brand-dark text-brand-dark font-semibold px-6 py-3 rounded-lg hover:bg-brand-dark hover:text-white transition text-sm">
           Apply For Scholarship
         </a>
       </div>

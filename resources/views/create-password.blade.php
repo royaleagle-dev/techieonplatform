@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="min-h-screen grid lg:grid-cols-2">
+<div class="min-h-screen grid lg:grid-cols-2 pt-16 md:pt-20">
 
     <!-- ========== LEFT PANEL ========== -->
     <div class="relative bg-brand-dark text-white flex flex-col justify-between overflow-hidden min-h-[420px] lg:min-h-screen">
@@ -127,7 +127,7 @@
                 </svg>
               </button>
             </div>
-            <p class="mt-2 text-xs text-gray-500">Use 5+ characters with a mix of letters and numbers.</p>
+            <p class="mt-2 text-xs text-gray-500">Use 8+ characters with uppercase letters, lowercase letters and numbers.</p>
           </div>
 
           <!-- Error message -->
@@ -184,54 +184,69 @@
       errorEl.classList.add('hidden');
       errorEl.textContent = '';
 
-      if (!newPassword || newPassword.length < 5) {
-        errorEl.textContent = 'Password must be at least 5 characters.';
-        errorEl.classList.remove('hidden');
+      // Must match the server rule in UserPasswordController (min 8, mixed case, numbers)
+      if (!newPassword || newPassword.length < 8) {
+        showFormMessage(errorEl, 'Password must be at least 8 characters.', false);
         return;
       }
-      if (!/[a-zA-Z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
-        errorEl.textContent = 'Password must include a mix of letters and numbers.';
-        errorEl.classList.remove('hidden');
+      if (!/[a-z]/.test(newPassword) || !/[A-Z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+        showFormMessage(errorEl, 'Password must include uppercase letters, lowercase letters and numbers.', false);
         return;
       }
       if (newPassword !== confirmPassword) {
-        errorEl.textContent = 'Passwords do not match.';
-        errorEl.classList.remove('hidden');
+        showFormMessage(errorEl, 'Passwords do not match.', false);
         return;
       }
 
-      const formData = {
-        'emal': email,
-        'password': newPassword,
-        'password_confirmation':confirmPassword,
-      };
-      
-      console.log('Password created:', formData);
-      submitPassword(formData);
-
-      // Success feedback (replace with redirect in production)
-      errorEl.classList.remove('text-red-600');
-      errorEl.classList.add('text-emerald-600');
-      errorEl.textContent = 'Password created successfully. Redirecting…';
-      errorEl.classList.remove('hidden');
+      submitPassword({
+        email: email,
+        password: newPassword,
+        password_confirmation: confirmPassword,
+      }, errorEl);
     });
 
-    async function submitPassword(formData){
-        const token = localStorage.get_item('auth_token');
-        const request = await fetch("/api/user/create-password", {
-            method: "POST",
-            body: JSON.stringify(formData);
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-                'Authorization': `Bearer ${token}` // Pass Sanctum token here
-            },
-        })
+    function showFormMessage(errorEl, message, isSuccess) {
+      errorEl.classList.toggle('text-red-600', !isSuccess);
+      errorEl.classList.toggle('text-emerald-600', isSuccess);
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+    }
 
+    async function submitPassword(formData, errorEl){
+      const submitBtn = document.querySelector('#password-form [type="submit"]');
+      const token = localStorage.getItem('auth_token');
+      if (!token) {
+        showFormMessage(errorEl, 'Your session has expired. Please sign in again.', false);
+        setTimeout(() => { window.location = "{{ route('user-login') }}"; }, 1500);
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const request = await fetch("/api/user/create-password", {
+          method: "POST",
+          body: JSON.stringify(formData),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+        });
         const response = await request.json();
-        if(response.success == 'true'){
-          window.location = "{{ route('course-detail') }}"
+
+        if (request.ok && response.success) {
+          showFormMessage(errorEl, 'Password created successfully. Redirecting…', true);
+          window.location = "{{ route('course-detail') }}";
+          return;
         }
+
+        const firstError = response.errors ? Object.values(response.errors)[0][0] : null;
+        showFormMessage(errorEl, firstError || response.message || 'Could not create password. Please try again.', false);
+      } catch (err) {
+        showFormMessage(errorEl, 'Network error. Please check your connection and try again.', false);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     }
   </script>
 @endsection

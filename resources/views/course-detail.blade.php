@@ -1,9 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<header class="lg:hidden bg-brand-dark text-white sticky top-0 z-50">
+<div class="pt-16 md:pt-20">
+<header class="lg:hidden bg-brand-dark text-white sticky top-16 md:top-20 z-40">
     <div class="px-4 pt-4 pb-3">
-      <a href="index.html" class="font-bold text-base tracking-tight">TechieOnPlatform</a>
+      <a href="{{ route('index') }}" class="font-bold text-base tracking-tight">TechieOnPlatform</a>
     </div>
     <!-- Horizontal step progress -->
     <div class="px-4 pb-4">
@@ -38,7 +39,7 @@
     
     <aside class="hidden lg:flex bg-brand-dark text-white flex-col relative overflow-hidden min-h-screen">
       <div class="p-8 lg:p-10 flex-1 flex flex-col">
-        <a href="index.html" class="font-bold text-lg tracking-tight mb-12 lg:mb-16">
+        <a href="{{ route('index') }}" class="font-bold text-lg tracking-tight mb-12 lg:mb-16">
           TechieOnPlatform
         </a>
 
@@ -151,29 +152,43 @@
       </div>
     </main>
   </div>
+</div>
 @endsection
 
 @section('javascript')
 <script>
     async function getApplicantByEmail(email){
-        const request = await fetch("/api/applicants/getByEmail", {
-            method: "POST",
-            body: JSON.stringify({
-                'email': email,
-            }),
-            headers: {
-            }
-        });
-        const response = await request.json();
-        if(response.success == 'true'){
-            return response.data;
-        }else{
-            alert ("User authentication failed");
-            window.location = "{{ route('user-login') }}"
+        const token = localStorage.getItem('auth_token');
+        if (!email || !token) {
+            window.location = "{{ route('user-login') }}";
+            return null;
         }
+        try {
+            // Route is GET + auth:sanctum, and the controller reads email from the query string
+            const request = await fetch("/api/applicants/getByEmail?email=" + encodeURIComponent(email), {
+                method: "GET",
+                headers: {
+                    'Accept': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const response = await request.json();
+            if (request.ok && response.success) {
+                return response.data;
+            }
+        } catch (err) {
+            console.error(err);
+        }
+        alert("Your session has expired. Please sign in again.");
+        window.location = "{{ route('user-login') }}";
+        return null;
     }
 
-    const loadData = await getApplicantByEmail(localStorage.getItem('user_email'));
+    // Top-level await is not allowed in a classic <script>, so wrap it
+    let loadData = null;
+    (async () => {
+        loadData = await getApplicantByEmail(localStorage.getItem('user_email'));
+    })();
 
     // document.getElementById('continue-btn')?.addEventListener('click', () => {
     //   const courseData = {

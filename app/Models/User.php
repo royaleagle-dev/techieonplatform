@@ -4,13 +4,15 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, hasApiTokens;
@@ -47,5 +49,19 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Determine whether the user may access the given Filament panel.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        // Explicitly allow-listed admins always get in.
+        if (in_array($this->email, config('admin.emails', []), true)) {
+            return true;
+        }
+
+        // Outside production, keep the panel open for local development.
+        return config('app.env') !== 'production';
     }
 }

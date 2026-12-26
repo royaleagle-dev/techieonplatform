@@ -26,7 +26,7 @@
 
         <!-- Right images collage -->
         <div class="relative flex justify-center lg:justify-end">
-          <img src="/assets/images/hero_image.png" class="min-w-[400px]">
+          <img src="/assets/images/hero_image.png" alt="" class="w-full max-w-[400px] sm:max-w-[480px] h-auto">
         </div>
       </div>
     </div>
@@ -161,7 +161,7 @@
               The school of Product offers disciplines that cover major aspects of a product lifecycle, from ideation to shipping. Programs: UX Design, UI Design, Product Management and more.
             </p>
             <p class="mt-3 text-xs text-gray-500">12 weeks · Beginner friendly</p>
-            <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark border border-gray-200 rounded-full px-4 py-2 hover:bg-gray-50 transition">
+            <a href="{{ route('apply') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark border border-gray-200 rounded-full px-4 py-2 hover:bg-gray-50 transition">
               Apply now
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
             </a>
@@ -180,7 +180,7 @@
               Attain expertise in web development through learning how to code and create.
             </p>
             <p class="mt-3 text-xs text-gray-500">16 weeks · Beginner friendly</p>
-            <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark border border-gray-200 rounded-full px-4 py-2 hover:bg-gray-50 transition">
+            <a href="{{ route('apply') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark border border-gray-200 rounded-full px-4 py-2 hover:bg-gray-50 transition">
               Apply now
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
             </a>
@@ -199,7 +199,7 @@
               Cinematography is a valuable skill in the digital age, offering opportunities for storytelling, creativity, and career prospects in various digital platforms and industries.
             </p>
             <p class="mt-3 text-xs text-gray-500">12 weeks · Beginner friendly</p>
-            <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark border border-gray-200 rounded-full px-4 py-2 hover:bg-gray-50 transition">
+            <a href="{{ route('apply') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark border border-gray-200 rounded-full px-4 py-2 hover:bg-gray-50 transition">
               Apply now
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
             </a>
@@ -278,7 +278,7 @@
           <span class="inline-block bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Testimonials</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold">Graduates, in their words</h2>
         </div>
-        <a href="#scholarship" class="self-start sm:self-auto bg-brand-lime text-brand-dark font-semibold px-5 py-2.5 rounded-lg hover:bg-brand-yellow transition">
+        <a href="{{ route('apply') }}" class="self-start sm:self-auto bg-brand-lime text-brand-dark font-semibold px-5 py-2.5 rounded-lg hover:bg-brand-yellow transition">
           Apply for Scholarship
         </a>
       </div>
@@ -342,15 +342,18 @@
             Sponsor tech talents
           </span>
           <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-            Sponsor talents<br />for $1/Day
+            Sponsor a talent<br />for just $1 a day
           </h2>
           <p class="mt-4 text-white/75 max-w-md text-sm leading-relaxed">
-            We're committed to help young less privilege across the globe including African countries or especially Africans. Let's put more appealing content that will arrest the interest of those that want to contribute.
+            One dollar a day keeps a young African in tech class. For the price of a coffee, you fund a full day of
+            training, mentorship and career support for a talented person who can't afford it. Sponsor a day, a week,
+            or a month — and help the next generation of African tech talent rise.
           </p>
-          <a href="#" class="mt-8 inline-flex self-start items-center gap-2 bg-white text-sponsor-purple font-semibold px-6 py-3 rounded-full hover:bg-gray-100 transition">
+          <a href="{{ route('sponsor') }}" class="mt-8 inline-flex self-start items-center gap-2 bg-brand-lime text-brand-dark font-semibold px-6 py-3 rounded-full hover:bg-brand-yellow transition whitespace-nowrap">
             Sponsor Now
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
           </a>
+          <p class="mt-4 text-xs text-white/50">100% of your sponsorship goes to the learner.</p>
         </div>
 
         <!-- Right imagee -->

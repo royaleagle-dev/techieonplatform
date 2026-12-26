@@ -12,7 +12,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Count page views per visitor / page / day (see admin > Page Visits)
+        $middleware->web(append: [
+            \App\Http\Middleware\TrackPageVisit::class,
+        ]);
+
+        // Set by frontend JavaScript after login/application, so it is not encrypted
+        $middleware->encryptCookies(except: [
+            \App\Http\Middleware\TrackPageVisit::EMAIL_COOKIE,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
